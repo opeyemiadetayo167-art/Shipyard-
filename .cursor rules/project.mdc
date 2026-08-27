@@ -1,0 +1,625 @@
+# Shipyard — Project Rules
+
+## 1. Project Overview
+
+Shipyard is a personal project command center built initially for vibe coders.
+
+The core problem:
+
+Vibe coders often have many ideas and start many projects, but lose track of what they are building, what needs to be done, how much progress they have made, and which projects they actually finish.
+
+Shipyard helps them organize, build, finish, and ship their projects.
+
+### Product philosophy
+
+Build → Track → Finish → Ship
+
+Shipyard should help a user answer three questions quickly:
+
+1. What am I building?
+2. What should I work on next?
+3. Which projects have I actually finished?
+
+Shipyard is NOT intended to be a general-purpose project-management platform in the MVP.
+
+The initial target audience is vibe coders.
+
+The product may become more generic in the future, but do not design or build for that future yet.
+
+---
+
+## 2. MVP Scope
+
+The MVP must remain intentionally simple.
+
+### MVP features
+
+- Authentication
+- Dashboard
+- Projects
+- Tasks
+- Project progress
+- Project statuses
+- Project priorities
+- Marking a project as shipped
+
+### Project lifecycle
+
+Projects use these statuses:
+
+- idea
+- building
+- testing
+- paused
+- shipped
+
+### Task lifecycle
+
+Tasks use these statuses:
+
+- todo
+- in_progress
+- done
+
+### Priority levels
+
+Projects and tasks use:
+
+- low
+- medium
+- high
+
+---
+
+## 3. MVP Database
+
+The Supabase database has already been created.
+
+Do NOT redesign or modify the database structure without discussing it first.
+
+Current tables:
+
+### profiles
+
+- id
+- display_name
+- avatar_url
+- created_at
+- updated_at
+
+### projects
+
+- id
+- user_id
+- name
+- description
+- status
+- priority
+- start_date
+- deadline
+- created_at
+- updated_at
+
+### tasks
+
+- id
+- project_id
+- title
+- description
+- status
+- priority
+- due_date
+- created_at
+- updated_at
+
+### Relationships
+
+profiles → projects → tasks
+
+One user can have many projects.
+
+One project can have many tasks.
+
+Tasks belong to projects.
+
+Projects belong to users.
+
+Project deletion cascades to its tasks.
+
+Row Level Security is enabled.
+
+Do not bypass Supabase RLS.
+
+Never expose Supabase service-role credentials in frontend code.
+
+---
+
+## 4. Technology Stack
+
+Use:
+
+- Next.js
+- TypeScript
+- React
+- Tailwind CSS
+- Supabase
+
+Prefer the simplest solution that works.
+
+Do not introduce additional libraries unless there is a clear reason.
+
+Avoid unnecessary:
+
+- state-management libraries
+- UI frameworks
+- animation libraries
+- abstraction layers
+- complex architectural patterns
+
+Use React state and Next.js features where they are sufficient.
+
+---
+
+## 5. Development Philosophy
+
+Shipyard is being built incrementally.
+
+Build one feature at a time.
+
+Do not attempt to build the entire application in one pass.
+
+Before implementing a significant feature:
+
+1. Understand the existing code.
+2. Check how it fits the MVP.
+3. Make the smallest reasonable change.
+4. Test the result.
+5. Only then move to the next feature.
+
+Prefer simple, readable code over clever code.
+
+The user is an intermediate developer and is learning while building Shipyard.
+
+Code should therefore be understandable and explainable.
+
+Do not hide important logic behind unnecessary abstractions.
+
+---
+
+## 6. Cursor Behavior
+
+Cursor should act as an implementation partner, not as the product decision-maker.
+
+Do not invent product requirements.
+
+Do not add features simply because they would be useful in a typical SaaS application.
+
+If a requested change could significantly affect:
+
+- database structure
+- authentication
+- application architecture
+- MVP scope
+- security
+- existing functionality
+
+explain the implications before making the change.
+
+When requirements are unclear, ask for clarification instead of making a large assumption.
+
+---
+
+## 7. Scope Control
+
+Do NOT add the following to the MVP unless explicitly requested:
+
+- AI project planning
+- AI task generation
+- GitHub integration
+- Vercel integration
+- automatic deployment
+- notifications
+- email systems
+- team collaboration
+- comments
+- billing
+- subscriptions
+- analytics dashboards
+- chat
+- real-time collaboration
+- mobile application
+- complex calendar functionality
+- marketplace functionality
+- social features
+
+These may be considered in future versions.
+
+Do not implement future features prematurely.
+
+If a future feature would require architectural preparation, keep the current architecture clean enough to extend later without building the feature now.
+
+---
+
+## 8. Frontend Design Direction
+
+Shipyard is a responsive web application.
+
+Do not build it as a PWA in the MVP.
+
+The visual direction is:
+
+- clean
+- modern
+- professional
+- light/white interface
+- blue as the primary accent
+- spacious layouts
+- clear typography
+- subtle borders
+- subtle shadows
+- restrained use of color
+- minimal icons
+- minimal decorative elements
+
+Avoid making the application look overly AI-generated.
+
+Avoid excessive:
+
+- gradients
+- glassmorphism
+- glowing effects
+- huge illustrations
+- decorative icons
+- emojis
+- animations
+- marketing-style copy
+
+Icons should only be used where they improve navigation or understanding.
+
+Use moderate, practical wording.
+
+Example:
+
+Good:
+
+"Your Projects"
+
+"Tasks to do"
+
+"Recent Projects"
+
+"Up Next"
+
+Avoid:
+
+"Your incredible command center for crushing every idea 🚀🔥"
+
+The interface should feel like a polished developer tool.
+
+---
+
+## 9. Main Application Structure
+
+The main application should eventually contain:
+
+### Dashboard
+
+Shows:
+
+- active projects
+- tasks to do
+- completed tasks
+- overall project progress
+- recent projects
+- upcoming tasks
+
+The dashboard should answer:
+
+"What am I working on?"
+
+"What should I work on next?"
+
+### Projects
+
+Users can:
+
+- view projects
+- create projects
+- edit projects
+- delete projects
+- change project status
+- change project priority
+
+### Project Details
+
+A project page should show:
+
+- project name
+- description
+- status
+- priority
+- dates
+- progress
+- tasks
+
+Users can manage tasks from the project.
+
+### Tasks
+
+Users can:
+
+- create tasks
+- edit tasks
+- delete tasks
+- mark tasks as done
+- change task status
+- change task priority
+- optionally assign a due date
+
+### Shipping
+
+When all necessary work is complete, a project can be marked:
+
+"shipped"
+
+Shipping is a core part of Shipyard's identity.
+
+---
+
+## 10. Progress Calculation
+
+Project progress should be derived from tasks.
+
+Do not require the user to manually enter a percentage.
+
+For the MVP:
+
+completed tasks / total tasks = project progress
+
+Example:
+
+5 completed tasks out of 10 total tasks = 50%.
+
+Projects with zero tasks should be supported.
+
+If a project has no tasks, display an appropriate empty/undefined progress state rather than inventing progress.
+
+---
+
+## 11. Authentication
+
+Supabase Auth is the authentication system.
+
+Users should only be able to access their own Shipyard data.
+
+Never rely solely on frontend checks for authorization.
+
+Use Supabase Row Level Security as the source of truth for data access.
+
+Authentication should eventually support:
+
+- sign up
+- login
+- logout
+- protected application routes
+- authenticated user session
+
+Do not build social login or additional authentication providers unless explicitly requested.
+
+---
+
+## 12. Security Rules
+
+Never:
+
+- expose secret keys
+- expose service-role keys
+- bypass RLS from the client
+- trust user IDs supplied by the client for authorization
+- assume hiding UI elements provides security
+
+Always use authenticated Supabase sessions and RLS policies for user data.
+
+If modifying database access policies, explain the security implications.
+
+---
+
+## 13. Code Quality
+
+Use TypeScript properly.
+
+Prefer:
+
+- descriptive variable names
+- small components
+- reusable components where reuse is real
+- clear functions
+- simple data flow
+- explicit types where useful
+- accessible HTML elements
+
+Avoid:
+
+- `any` unless genuinely necessary
+- duplicated logic
+- deeply nested components
+- giant components
+- unnecessary custom hooks
+- premature abstractions
+- unnecessary folders and files
+
+Do not create a complicated architecture for a small MVP.
+
+---
+
+## 14. UI Implementation Rules
+
+Build the functional interface first.
+
+Do not spend excessive time on visual polish before functionality works.
+
+For each feature:
+
+1. Build the basic UI.
+2. Connect it to Supabase.
+3. Make the interaction work.
+4. Handle loading states.
+5. Handle empty states.
+6. Handle errors.
+7. Then polish the UI.
+
+Forms should have:
+
+- sensible validation
+- clear labels
+- useful error messages
+- loading states
+- disabled states where appropriate
+
+Destructive actions such as deleting a project should require confirmation.
+
+---
+
+## 15. Responsive Design
+
+Shipyard is a web application but should work well on smaller screens.
+
+Desktop is the primary environment because the target user is likely coding on a computer.
+
+Still ensure:
+
+- navigation works on mobile
+- project cards adapt
+- task lists remain usable
+- forms remain usable
+- text does not overflow
+- buttons remain accessible
+
+Do not build a separate mobile application.
+
+---
+
+## 16. Development Order
+
+Follow this order unless explicitly changed:
+
+### Phase 0 — Product & Setup
+
+- Product vision
+- MVP definition
+- Cursor rules
+- Supabase project
+
+### Phase 1 — Database
+
+- Database schema
+- Relationships
+- Enums
+- RLS
+- Database verification
+
+### Phase 2 — Frontend Foundation
+
+- Next.js
+- TypeScript
+- Tailwind
+- Supabase client
+- Basic application structure
+- Base layout
+
+### Phase 3 — Authentication
+
+- Sign up
+- Login
+- Logout
+- Protected routes
+- Session handling
+
+### Phase 4 — Projects
+
+- Project list
+- Create project
+- Project details
+- Edit project
+- Delete project
+- Status
+- Priority
+
+### Phase 5 — Tasks
+
+- Create task
+- Edit task
+- Delete task
+- Complete task
+- Task status
+- Priority
+- Due date
+
+### Phase 6 — Dashboard
+
+- Project summary
+- Task summary
+- Progress
+- Up Next
+- Recent projects
+
+### Phase 7 — Progress & Shipping
+
+- Automatic progress calculation
+- Shipped status
+- Shipping UI
+
+### Phase 8 — MVP Polish
+
+- Responsive improvements
+- Loading states
+- Empty states
+- Error handling
+- Validation
+- Accessibility
+- UI consistency
+- Bug fixes
+
+Do not skip ahead unnecessarily.
+
+---
+
+## 17. Product North Star
+
+When making product or technical decisions, use this question:
+
+"Does this help a vibe coder organize, build, finish, or ship a project?"
+
+If no, it probably does not belong in Shipyard's MVP.
+
+The core experience should remain:
+
+IDEA
+↓
+BUILD
+↓
+TRACK
+↓
+FINISH
+↓
+SHIP
+
+Shipyard exists to help people finish the projects they start.
+
+---
+
+## 18. Important Rule
+
+Do not drift from this document.
+
+Do not rush ahead.
+
+Do not build features because they sound impressive.
+
+Do not turn Shipyard into a generic project-management platform.
+
+Keep the MVP small, functional, understandable, and polished.
+
+When the user asks to build something, first determine which Shipyard phase it belongs to.
+
+If it belongs to a later phase, say so and avoid implementing it prematurely unless the user explicitly wants to change the plan.

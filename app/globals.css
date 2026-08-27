@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  --background: #eae3d3;
+  --foreground: #1a1a1a;
+  --muted: #57564f;
+  --muted-2: #6b6a62;
+  --muted-3: #94938c;
+  --border: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.15);
+  --accent: #2f5fe0;
+  --accent-hover: #2650c4;
+  --accent-muted: #e4ebfc;
+  --surface: #ffffff;
+  --surface-secondary: #f6f4ee;
+  --sidebar-bg: #f6f4ee;
+  --cool-stone: #eae3d3;
+  --ink: #1a1a1a;
+  --charcoal: #1a1a1a;
+  --shipyard-blue: #2f5fe0;
+  --oxide: #b5502f;
+  --track: rgba(0, 0, 0, 0.1);
+  --page-grid-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath fill='none' stroke='rgba(47,44,38,0.028)' stroke-width='0.5' d='M24 0v96M48 0v96M72 0v96'/%3E%3Cpath fill='none' stroke='rgba(47,44,38,0.035)' stroke-width='0.5' d='M0 24h96M0 48h96M0 72h96'/%3E%3Cpath fill='none' stroke='rgba(47,44,38,0.044)' stroke-width='1' d='M0 0v96'/%3E%3Cpath fill='none' stroke='rgba(47,44,38,0.055)' stroke-width='1' d='M0 0h96'/%3E%3C/svg%3E");
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-muted-3: var(--muted-3);
+  --color-border: rgba(0, 0, 0, 0.1);
+  --color-border-strong: rgba(0, 0, 0, 0.15);
+  --default-border-color: rgba(0, 0, 0, 0.1);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-cool-stone: var(--cool-stone);
+  --color-ink: var(--ink);
+  --color-charcoal: var(--charcoal);
+  --color-shipyard-blue: var(--shipyard-blue);
+  --color-oxide: var(--oxide);
+  --color-track: var(--track);
+
+  --color-paper: var(--cool-stone);
+  --color-navy: var(--ink);
+  --color-slate-ink: var(--muted);
+  --color-softblue: var(--accent-muted);
+
+  --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", Helvetica, Arial,
+    sans-serif;
+  --font-ui: var(--font-ibm-plex-sans), "IBM Plex Sans", Helvetica, Arial,
+    sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+  --radius-4xl: 6px;
+
+  --spacing-shell-x: 1.5rem;
+  --spacing-shell-y: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --spacing-shell-x: 2.5rem;
+    --spacing-shell-y: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --spacing-shell-x: 3rem;
+    --spacing-shell-y: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop {
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+}
+
+html {
+  background-color: #eae3d3;
+}
+
+body {
+  background-color: #eae3d3;
+  background-image: var(--page-grid-image);
+  background-size: 96px 96px;
+  background-repeat: repeat;
+}
+
+.bg-paper,
+.bg-cool-stone,
+.bg-background {
+  background-color: transparent;
+  background-image: none;
+}
+
+.bg-page-chrome {
+  background-color: #eae3d3;
+  background-image: var(--page-grid-image);
+  background-size: 96px 96px;
+  background-repeat: repeat;
+}
+
+body {
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-workspace {
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+
+.app-workspace h1 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.app-workspace h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility type-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  border-radius: 4px;
+  padding: 0.125rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility type-badge-accent {
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+@utility type-badge-oxide {
+  background-color: color-mix(in srgb, var(--oxide) 10%, transparent);
+  color: var(--oxide);
+}
+
+@utility alert-exception {
+  border: 1px solid color-mix(in srgb, var(--oxide) 25%, transparent);
+  background-color: color-mix(in srgb, var(--oxide) 10%, transparent);
+  color: var(--oxide);
+  border-radius: 4px;
+}
+
+@utility alert-positive {
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  border-radius: 4px;
+}
+
+/* Elevation: raised surfaces sit above the page grid (one soft shadow),
+   inset surfaces sit within a raised card (no shadow). */
+@utility surface-raised {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  background-color: var(--surface);
+  box-shadow: 0 16px 40px -28px rgba(26, 26, 26, 0.28);
+}
+
+@utility surface-inset {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  background-color: var(--surface-secondary);
+}
